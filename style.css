@@ -19,7 +19,8 @@ h2{margin:.2em 0 .5em;color:var(--teal-d);font-size:1.5em}
 h1:focus,h2:focus{outline:none}
 .brand{margin:0;font-weight:700;color:#b86a45;letter-spacing:1px;text-transform:uppercase;font-size:.75em}
 .portrait-wrap{position:relative;margin:0 auto;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
-.portrait-wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(to bottom,rgba(255,250,243,0),rgba(255,250,243,.92) 65%,#fffaf3);pointer-events:none;z-index:1}
+.portrait-wrap::after{content:none;display:none}
+.portrait-wrap img{-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 48px),rgba(0,0,0,.08) calc(100% - 17px),transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 calc(100% - 48px),rgba(0,0,0,.08) calc(100% - 17px),transparent 100%)}
 .hero-wrap{height:min(42vh,360px);width:min(100%,270px)}
 .hero{height:100%;width:auto;max-width:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.18));animation:bob 2.4s ease-in-out infinite;display:block}
 @keyframes bob{50%{transform:translateY(-6px)}}
