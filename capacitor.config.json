@@ -1,0 +1,9 @@
+{
+  "appId": "com.shopscramble.app",
+  "appName": "Shop Scramble",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#fff6ea"
+  }
+}

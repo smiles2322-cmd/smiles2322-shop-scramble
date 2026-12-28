@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop Scramble</title>
+<meta name="description" content="Help the chibi shopkeeper catch scattered products and restock the shop in Shop Scramble.">
+<meta name="theme-color" content="#2fa7a2">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="sr-live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <div id="sr-alert" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- TITLE -->
+  <section id="s-title" class="screen menu-screen" aria-labelledby="t-h">
+    <div class="title-card">
+      <h1 id="t-h" tabindex="-1">Shop <span>Scramble</span></h1>
+      <div class="portrait-wrap hero-wrap">
+        <img class="hero" src="img/tammy.png" alt="Chibi shopkeeper ready to restock the shop in Shop Scramble" width="339" height="490">
+      </div>
+      <div class="btn-col">
+        <button class="btn primary" data-go="levels">Play Story</button>
+        <button class="btn" data-go="endless">Endless Shop</button>
+        <div class="btn-row">
+          <button class="btn small" data-go="help">How to Play</button>
+          <button class="btn small" data-go="decor">Decor <span class="coin-tag" aria-hidden="true"></span></button>
+          <button class="btn small" data-go="settings">Settings</button>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn small" id="btn-pro" type="button">Pro Aisles</button>
+      </div>
+      <nav class="legal-links" aria-label="Shop Scramble information">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="support.html">Support</a>
+      </nav>
+      <p class="fine">No ads, no accounts, no data collection. Coins are just for fun.</p>
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section id="s-levels" class="screen menu-screen" hidden aria-labelledby="l-h">
+    <div class="panel">
+      <h2 id="l-h" tabindex="-1">Pick a Shop Section</h2>
+      <ol id="level-list" class="level-list"></ol>
+      <div class="btn-row">
+        <button class="btn small" data-go="intro">Watch the Story</button>
+        <button class="btn small" data-go="title">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO COMIC -->
+  <section id="s-intro" class="screen menu-screen" hidden aria-labelledby="i-h">
+    <div class="panel comic">
+      <h2 id="i-h" tabindex="-1">Uh-oh, Cleanup on Every Aisle!</h2>
+      <figure class="comic-frame intro-hero">
+        <div class="intro-art">
+          <img src="img/tammy.png" alt="Chibi shopkeeper looking surprised after the products went flying in Shop Scramble" width="339" height="490">
+        </div>
+        <figcaption class="cloud" id="intro-cap">The shopkeeper was carrying the whole collection to the shelves when... WHOOPS!</figcaption>
+      </figure>
+      <p id="intro-text" class="comic-text">Her books, apps, songs, fonts and games went flying all over the shop. Help her catch every product and put it back on the right shelf!</p>
+      <button class="btn primary" id="intro-next">Let's Restock!</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="s-game" class="screen" hidden aria-label="Game">
+    <div class="hud">
+      <div class="hud-l">
+        <span id="hud-hearts" class="hearts" aria-label="Hearts"></span>
+        <span id="hud-score" class="score">0</span>
+      </div>
+      <div class="hud-m">
+        <div id="hud-level" class="hud-level">Book Nook</div>
+        <div class="bar" aria-hidden="true"><i id="hud-bar"></i></div>
+      </div>
+      <button id="btn-pause" class="icon-btn"><span aria-hidden="true">II</span><span class="sr-only">Pause</span></button>
+    </div>
+    <div id="shelves" class="shelves" role="group" aria-label="Shelves. Press 1 to 5 to shelve what the shopkeeper is holding."></div>
+    <div id="stage" class="stage">
+      <canvas id="cv" role="img" aria-label="Shop floor. Products are falling. Move the shopkeeper with the arrow keys, drag, or tap."></canvas>
+      <div id="holding" class="holding" aria-hidden="true"></div>
+      <div id="toast" class="toast" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- PAUSE -->
+  <section id="s-pause" class="screen overlay" hidden aria-labelledby="p-h" role="dialog" aria-modal="true">
+    <div class="panel">
+      <h2 id="p-h" tabindex="-1">Paused</h2>
+      <div class="btn-col">
+        <button class="btn primary" id="btn-resume">Resume</button>
+        <button class="btn" id="btn-restart">Restart</button>
+        <button class="btn" data-go="settings" data-from="pause">Settings</button>
+        <button class="btn" id="btn-quit">Leave Shop</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESTOCKED -->
+  <section id="s-restock" class="screen menu-screen" hidden aria-labelledby="r-h">
+    <div class="panel restock">
+      <div class="portrait-wrap cheer-wrap">
+        <img class="cheer" src="img/tammy.png" alt="Chibi shopkeeper celebrating a restocked shelf in Shop Scramble" width="339" height="490">
+      </div>
+      <h2 id="r-h" tabindex="-1">Restocked!</h2>
+      <p id="r-sub" class="sub"></p>
+      <div id="r-stars" class="stars"></div>
+      <p id="r-stats" class="stats"></p>
+      <div id="r-shelf" class="big-shelf"></div>
+      <div id="r-links" class="real-links"></div>
+      <div class="btn-col">
+        <button class="btn primary" id="btn-next">Next Section</button>
+        <button class="btn" id="btn-again">Play Again</button>
+        <button class="btn small" data-go="levels">Sections</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME OVER -->
+  <section id="s-over" class="screen menu-screen" hidden aria-labelledby="o-h">
+    <div class="panel">
+      <div class="portrait-wrap cheer-wrap">
+        <img class="cheer" src="img/tammy.png" alt="Chibi shopkeeper looking surprised in Shop Scramble" width="339" height="490">
+      </div>
+      <h2 id="o-h" tabindex="-1">Shop's Closed!</h2>
+      <p id="o-stats" class="stats"></p>
+      <p class="sub">Tip: turn on Assist mode in Settings for a slower, no-fail shop.</p>
+      <div class="btn-col">
+        <button class="btn primary" id="btn-retry">Try Again</button>
+        <button class="btn" data-go="title">Main Menu</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HELP -->
+  <section id="s-help" class="screen menu-screen" hidden aria-labelledby="h-h">
+    <div class="panel">
+      <h2 id="h-h" tabindex="-1">How to Play</h2>
+      <ul class="help">
+        <li><b>Move the shopkeeper:</b> drag or tap where she should go, or use the Left and Right arrow keys (A and D work too).</li>
+        <li><b>Catch:</b> products land in her arms. She can hold 3 at a time.</li>
+        <li><b>Shelve:</b> tap the matching shelf at the top, press 1 to 5, or swipe up toward the shelf.</li>
+        <li><b>Juggle:</b> when her arms are full, products bounce off her head. Tap the shopkeeper, swipe down, or press Up or Space to bop one back into the air for bonus points.</li>
+        <li><b>Combos:</b> shelve in a row without mistakes to grow your combo.</li>
+        <li><b>Hearts:</b> a product that rolls away costs a heart. Assist mode turns this off.</li>
+        <li><b>Pause:</b> P or Escape.</li>
+      </ul>
+      <button class="btn primary" data-go="back">Got It</button>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="s-settings" class="screen menu-screen" hidden aria-labelledby="st-h">
+    <div class="panel">
+      <h2 id="st-h" tabindex="-1">Settings</h2>
+      <div class="toggles" id="toggles"></div>
+      <button class="btn" id="btn-restore-settings" type="button">Restore Purchases</button>
+      <nav class="legal-links" aria-label="Shop Scramble information">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Use</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+      </nav>
+      <button class="btn primary" data-go="back">Done</button>
+    </div>
+  </section>
+
+  <!-- DECOR -->
+  <section id="s-decor" class="screen menu-screen" hidden aria-labelledby="d-h">
+    <div class="panel">
+      <h2 id="d-h" tabindex="-1">Shop Decor</h2>
+      <p class="sub">Spend coins from restocking on just-for-fun decorations. Coins are never real money.</p>
+      <p class="coins-line">Coins: <b id="d-coins">0</b></p>
+      <div id="decor-list" class="decor-list"></div>
+      <button class="btn primary" data-go="title">Back</button>
+    </div>
+  </section>
+</div>
+
+<!-- PAYWALL: optional Pro Aisles Unlock -->
+<div class="pw-overlay" id="paywall" hidden>
+  <div class="paywall" role="dialog" aria-modal="true" aria-labelledby="pwTitle" aria-describedby="pwDesc">
+    <button type="button" class="pw-close" id="pwClose" aria-label="Close Pro Aisles Unlock">Close</button>
+    <p class="kicker">Optional Unlock</p>
+    <h2 id="pwTitle" tabindex="-1">Pro Aisles Unlock</h2>
+    <p id="pwDesc">Book Nook, App Arcade, and Music Booth are free to play. The Pro Aisles Unlock opens the rest of the shop.</p>
+    <ul class="pw-list">
+      <li>Font Studio, the fourth shop section</li>
+      <li>Game Zone, the fifth shop section</li>
+      <li>Endless Shop, for as long as you like</li>
+    </ul>
+    <p class="pw-price"><span class="pw-amount" id="pwPrice">$2.99</span><span class="pw-once">One-Time Purchase</span></p>
+    <p class="pw-note">Pay once. Not a subscription, no renewal.</p>
+    <button type="button" class="btn primary pw-buy" id="pwBuy">Unlock for <span id="pwBuyPrice">$2.99</span></button>
+    <button type="button" class="btn pw-restore" id="pwRestore">Restore Purchases</button>
+    <p class="pw-status" id="pwStatus" role="status" aria-live="polite"></p>
+    <nav class="pw-links" aria-label="Purchase policies">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+    </nav>
+  </div>
+</div>
+
+<script src="vendor-capacitor.js"></script>
+<script src="premium.js"></script>
+<script src="products.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

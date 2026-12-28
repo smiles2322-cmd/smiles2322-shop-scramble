@@ -10,18 +10,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Unpack site
-        run: |
-          mkdir -p ../site
-          base64 -d site.tgz.b64 | tar -xzf - -C ../site
-          touch ../site/.nojekyll
-          ls -laR ../site
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
       - name: Push to gh-pages
         run: |
-          cd ../site
+          cd dist
+          touch .nojekyll
           git init -b gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Publish Smiles2322 Shop Scramble"
+          git commit -m "Publish Shop Scramble"
           git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" gh-pages
